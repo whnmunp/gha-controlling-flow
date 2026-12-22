@@ -83,5 +83,4 @@ jobs:
       - name: Output information
         run: |
           echo "something went wrong"
-
-
+          echo "${{ toJSON(github) }}"
