@@ -9,9 +9,15 @@ on:
         type: string
     #secrets:
       #some-secret:
-        #required: false    
+        #required: false
+    outputs:
+      result:
+        description: 'Result of the deployment'
+        value: ${{ jobs.deploy.outputs.result }}
 jobs:
   deploy:
+    outputs:
+      result: ${{ steps.deploy.outputs.result }}
     runs-on: ubuntu-latest
     steps:
       - name: Get build artifacts
@@ -20,4 +26,6 @@ jobs:
           name: ${{ inputs.artifacts-name }}
       - name: Output information
         run: echo "Deploying & uploading..."
+      - name: Set Result output
+        run: echo "::set-output name=result::Deployment completed successfully"  
     
