@@ -71,6 +71,7 @@ jobs:
     uses: ./.github/workflows/reusable.yml
     with:
       artifacts-name: dist-files
+      #some-secret: ${{ secrets.SOME_SECRET }}
   report:
     needs: [lint, deploy]
     if: failure()
